@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ujala Fatma</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+</head>
+<body>
+    <audio id="birthday-sound" src="birthday.mp3" preload="auto"></audio>
+    <canvas id="sparkles"></canvas>
+    
+    <div class="flowers left">🌸</div>
+    <div class="flowers right">🌺</div>
+    <div id="balloon-container"></div>
+
+    <div id="click-hint">Click anywhere for a surprise...</div>
+
+    <main class="main-viewport">
+        <section class="gallery">
+            <div class="photo-card"><img src="image1.jpg" alt="Ujala 1"></div>
+            <div class="photo-card"><img src="image2.jpg" alt="Ujala 2"></div>
+            <div class="photo-card"><img src="image3.jpg" alt="Ujala 3"></div>
+            <div class="photo-card"><img src="image4.jpg" alt="Ujala 4"></div>
+        </section>
+
+        <section class="cake-area">
+            <div class="cake-container">
+                <div class="candle" id="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+                <div class="layer layer-top" id="l3"></div>
+                <div class="layer layer-middle" id="l2"></div>
+                <div class="layer layer-bottom" id="l1"></div>
+            </div>
+        </section>
+
+        <section class="messages">
+            <h1 id="birthday-message">Happy Birthday Dear Ujala Fatma</h1>
+        </section>
+
+        <footer id="footer">From Mustehsan Nawaz</footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

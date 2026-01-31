@@ -1,0 +1,67 @@
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100vh;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #ffdae0, #f0e6ff, #fff5ed);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#sparkles { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
+
+#click-hint {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem; color: #8e44ad;
+    z-index: 10; animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+.main-viewport {
+    position: relative; z-index: 5;
+    height: 100vh; display: flex;
+    flex-direction: column; align-items: center; justify-content: center;
+}
+
+.gallery { display: flex; gap: 10px; margin-bottom: 20px; }
+.photo-card {
+    width: 115px; height: 150px;
+    background: white; padding: 5px; border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    opacity: 0; transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+.photo-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+
+.cake-area { height: 160px; margin-bottom: 20px; display: flex; align-items: flex-end; }
+.cake-container { position: relative; width: 150px; display: flex; flex-direction: column; align-items: center; }
+.layer { height: 35px; border-radius: 20px / 10px; transform: translateY(-1000px); transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.layer-bottom { background: #fbc2eb; width: 150px; z-index: 1; }
+.layer-middle { background: #a6c1ee; width: 120px; z-index: 2; margin-bottom: -15px; }
+.layer-top { background: #ffffff; width: 90px; z-index: 3; margin-bottom: -15px; border-top: 2px solid #eee; }
+
+.candle { width: 8px; height: 30px; background: #ffd700; position: absolute; bottom: 60px; opacity: 0; transition: 0.5s; z-index: 4; }
+.flame { width: 12px; height: 18px; background: #ff4d4d; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; position: absolute; top: -18px; left: -2px; opacity: 0; box-shadow: 0 0 10px #ff4d4d; animation: flicker 0.2s infinite alternate; }
+
+@keyframes flicker { from { transform: scale(1); } to { transform: scale(1.3); } }
+
+#birthday-message { font-family: 'Great Vibes', cursive; font-size: 3rem; color: #8e44ad; opacity: 0; transition: 2s ease; margin: 10px 0; }
+#footer { position: absolute; bottom: 25px; font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: #555; opacity: 0; transition: 2s ease; width: 100%; text-align: center; }
+
+.flowers { position: fixed; font-size: 2.5rem; opacity: 0.5; z-index: 1; }
+.flowers.left { top: 20px; left: 20px; }
+.flowers.right { top: 20px; right: 20px; }
+
+.balloon { position: absolute; font-size: 2.5rem; animation: floatUp 5s linear forwards; z-index: 2; }
+@keyframes floatUp { from { bottom: -50px; opacity: 1; } to { bottom: 110vh; opacity: 0; } }
+
+.show { opacity: 1 !important; transform: none !important; }
